@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Zanpakutō</title>
+  <style>
+    body {
+      background: #0f0f14;
+      color: #eaeaea;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      color: #b88cff;
+      text-align: center;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #6a00ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #8b3dff;
+    }
+    .card {
+      max-width: 900px;
+      margin: auto;
+      background: #1b1b26;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+    }
+    .section {
+      margin-bottom: 15px;
+    }
+    .section h2 {
+      color: #ffd369;
+      border-bottom: 1px solid #333;
+    }
+    .level {
+      margin-left: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚔️ Gerador de Zanpakutō ⚔️</h1>
+<button onclick="gerarZanpakuto()">Gerar Zanpakutō</button>
+
+<div id="resultado" class="card"></div>
+
+<script>
+const nomes = [
+  "Kokuyō", "Tsukikage", "Shiranui", "Aokiba", "Raikōken",
+  "Mugen no Ito", "Hōsenka", "Byakurō", "Seiryūha", "Tenbatsu"
+];
+
+const elementos = [
+  "Fogo", "Gelo", "Relâmpago", "Sombras", "Luz",
+  "Vento", "Gravidade", "Veneno", "Água", "Espíritos"
+];
+
+const personalidades = [
+  "Cruel e silenciosa",
+  "Protetora e honrada",
+  "Caótica e agressiva",
+  "Calculista e fria",
+  "Orgulhosa e dominante"
+];
+
+const habilidades = {
+  shikai: [
+    "Cortes energéticos à distância",
+    "Criação de clones espirituais",
+    "Rajadas elementais em área",
+    "Controle parcial do ambiente",
+    "Debuffs nos inimigos"
+  ],
+  bankai: [
+    "Transforma o campo de batalha",
+    "Invoca entidade espiritual",
+    "Amplia dano em massa",
+    "Altera leis físicas locais",
+    "Forma suprema com aura devastadora"
+  ]
+};
+
+function random(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function gerarZanpakuto() {
+  const nome = random(nomes);
+  const elemento = random(elementos);
+  const personalidade = random(personalidades);
+
+  let html = `
+    <div class="section">
+      <h2>${nome}</h2>
+      <p><strong>Elemento:</strong> ${elemento}</p>
+      <p><strong>Personalidade:</strong> ${personalidade}</p>
+    </div>
+
+    <div class="section">
+      <h2>Evolução de Poder</h2>
+
+      <div class="level"><strong>Nível 1 – Forma Selada:</strong>
+        Katana espiritual (1d8) com afinidade em ${elemento}.
+      </div>
+
+      <div class="level"><strong>Nível 2 – Shikai:</strong>
+        ${random(habilidades.shikai)} (1d6).
+      </div>
+
+      <div class="level"><strong>Nível 3 – Shikai:</strong>
+        ${random(habilidades.shikai)} (2d6).
+      </div>
+
+      <div class="level"><strong>Nível 4 – Shikai Avançado:</strong>
+        ${random(habilidades.shikai)} (2d8).
+      </div>
+
+      <div class="level"><strong>Nível 5 – Shikai Avançado:</strong>
+        Combinação de técnicas + bônus tático.
+      </div>
+
+      <div class="level"><strong>Nível 6 – Bankai:</strong>
+        ${random(habilidades.bankai)} (4d10).
+      </div>
+    </div>
+  `;
+
+  document.getElementById("resultado").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
